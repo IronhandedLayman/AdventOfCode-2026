@@ -51,3 +51,32 @@ backward in the rainbow. Assuming greedy works, this rearrangement would be
 ideal. The rest is handled using a histogram (I really should look up in python
 if it has a built-in histogram) then walking the histogram in that order to
 recreate the program. That gave me the right answer.
+
+## Day 3: Foggy Forest
+
+Now things are getting interesting... I started with a naive approach, and hit a
+couple of snags which were due to short-sightedness. Of course, I did this
+during a lunch break with distractions, so that is my excuse LOL. The naive
+approach still worked okay (O(n^3) in Part 1, O(n^4) in Part 2) due to fast
+computers (even with Python). If memory serves, it only goes uphill from here.
+
+For Part 1, you do a basic search based on the "upper-left" corner of the
+square. At first I read the problem as counting the number of _rectatngles_ as
+opposed to _squares_ so I overcounted lol. Funny enough, it costs less for the
+square solution, but more careful bound checks for the size of the square. I am
+guaranteed to have a unique count to normalize on upper-left corner and size.
+
+Part 2 put a _twist_ on the puzzle. I first thought I would need to start
+working out angle rotations, until I realized that instead of normalizing just
+on the upper left corner, I normalize on a square where the edges pointe
+clockwise and the identification is the combination of upper left coordinate and
+vector that points to the fourth quadrant moving clockwise. That r,c to r+dr,
+c+dc coordinate is bounded in the same way that I originally counted rectangles,
+except we allow dr>=0 but dc>0 (including dc==0 would overcount squares with dr,
+dc swapped). That worked, even if it was a bit fiddly to compute the other two
+corners (even if it was all integer arithmetic, had to think about what to
+add/subtract). Best way to think about it is to use complex numbers for the
+dr,dc vector (as dc+dr*i) and multiply by -i to get the other three vectors.
+Overcounted again on the first pass, but then a small correction got a correct
+result.
+
