@@ -80,3 +80,29 @@ dr,dc vector (as dc+dr*i) and multiply by -i to get the other three vectors.
 Overcounted again on the first pass, but then a small correction got a correct
 result.
 
+## Day 4: Perilous Pier
+
+I got this a lot faster than I expected. The idea is that you are looking for a
+repeating string that satisfies the partial string given in each line. So for a
+string like ?rq??? the string qrqrqr would satisfy it and the length of the
+repeating part would be 2. Now, brute force would say just try every repeating
+substring you could in increasing length, but I suspected we would have to do
+this for a much much longer string (having done AoC for other years I am
+starting to get savvy to their tricks) so I tried to think of something faster
+than O(6^n). What I realized is that a bitmask would help me out here: first I
+create a bitmask of the original string, then I create arrays of increasing
+size, each its own full bitmask, and then I & it with the original bitmask,
+modulo the length of the string. What woulld be left is all of the possible
+letters that would be possible for each position of a string like that. If any
+of those positions was a 0, that means none of the letters would work and I
+would have to increase the length, with a fallthrough case of just the length of
+the original string.
+
+Surprisingly, that worked on the first try, then I got the second part. I was
+right, you take all of the subcases and concatenate them. O(6^n) (brute-force)
+would blow up, but O(n^2) worked just fine. A little slow perhaps (am sure there
+is some DP or memoized solution that would have been faster, and I could have
+made some simple optimizations that would make everything go faster, but it
+works. Maybe I'll do a second pass through the problems and optimize as I
+discover better solutions. No promises though. This is an advent calendar, not
+an algorithms class LOL.
