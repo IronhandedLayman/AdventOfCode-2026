@@ -154,3 +154,65 @@ of they year, I am having fun, and I wanted to push it.
 So I waited 26 seconds for an answer that didn't need it. I think I could have
 been far more efficient with my memo but hey that's the answer that worked
 first for me and held to the spirit of AoC. Messy but fun.
+
+## Day 6: Obscured Airfield
+
+I started this puzzle 2 days late. I had a three-hour test on Sunday, we will
+see if I pass or not. But the whole thing wore me out. I took a day off from
+doing puzzles (work was hard enough) and today I tackle it in the evening.
+
+This day was no joke. It almost made me quit. I totally approached it the wrong
+way at the start, then had to work backwards to get the right answer. It was a
+totally fun problem, but for some reason the beginning was totally inscrutable.
+Maybe I still have a fog from that test.
+
+Part 1 asked to find the center of a graph without telling you where the
+elements of the graph were. All you were given were the facts that 1) it's on an
+orthogonal grid, and 2) neighbors only reach out orthongonally. So I was
+mentally figuring out how in the hell I was going to make logical guesses to
+place each marker. I worked out the example manually, then figured out an
+algorithm to trace the boundary and shrink it. But, what if I had a line of
+candidates at the end? Or some weird snake? What is the actual center? The
+centroid? Point in the center of the bounding rectangle?
+
+I looked at the puzzle input to see if I would be able to work it out manually.
+Nope, no dice. I then created the adjacency list, and printed it out. All 1681
+members. 1681 members. 1681. I made my weird ass brain memorize the two digit
+squares when I was a kid, so I recognized 41^2 when I saw it.
+
+THEN I REREAD THE DAMN PROBLEM. Large, SQUARE grid of lights. I was guaranteed
+to have a center if I kept stripping the boundary. I trimmed up my approach, the
+boundary is easy to find if I tag elements in the graph with 2 and 3 neighbors.
+Okay found it done. On to part 2.
+
+*boom* Realized I had to construct the grid of points after all.
+
+UGH okay. So I started with that center (wasn't going to waste any of that
+work). Placed it at (21,21) in a 43x43 array so I didn't have to worry about
+boundary conditions. Picked random directions for the four neighbors (gonna sort
+that out later). Then I did a number of passes over the grid, where I looked for
+two conditions:
+
+* a point has not been identified, but has two neighbors that have. This
+  identification would spread out from the center like a diamond, so one of the
+  two ids would have already been identified, and the other wouldn't. Place it
+  in the empty square, done.
+* a point that has been identified, and so have three of its neighbors. The
+  fourth neighbor would have to be the missing id.
+
+Easy enough to state, a pain in the butt to code. I made a two way lookup table
+and meticulously worked through the cases. Printed out the intermediary
+coordinates, and they looked okay! Now all I have to do is orient my grid.
+
+Which at this point I could do manually. Use ID 1 for translation, ID 2 for
+reflection, and ID 3 for rotation. I worked out the answer, realized I wouldn't
+need rotation, but instead of putting it in, I wrote the code for the correct
+orientation (minus the rotation, I knew what I would have to do, but didn't feel
+compelled to write that out if I couldn't really test it). Was able to verify my
+answer, and did it on the first try. Frustrating as all get out, but I had a
+good approach. I would have appreciated the more general question (finding the
+center ID in an arbitrarily laid out shape that didn't have to be a square) but
+that's just me being ornery for not being a better critical reader.
+
+I would work out the next two questions to do, but I am tired, it is late, and I
+will get some sleep first.
